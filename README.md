@@ -46,53 +46,6 @@ The prompts are in [`src/lib/claude.ts`](src/lib/claude.ts). The main rules are:
 
 Without an API key the app still runs. New notes go through a small keyword extractor ([`src/lib/offline-extract.ts`](src/lib/offline-extract.ts)), and the summary page shows a pre-written sample. The header shows an "Offline mode" badge so it's obvious which one you're looking at. This is mainly so the repo can be cloned and clicked through without any setup.
 
-## Running it
-
-Requires Node 20.9+.
-
-```bash
-git clone <this repo>
-cd echocare
-npm install
-cp .env.example .env.local   # add your ANTHROPIC_API_KEY
-npm run dev
-```
-
-Open http://localhost:3000. On first load it fills in a sample week for "Walter", an 81-year-old with diabetes and heart failure, so there's something to look at. Use **Clear notes** in the sidebar to start from scratch, or **Load sample week** to get it back.
-
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `ANTHROPIC_API_KEY` | for real extraction | Get one at [platform.claude.com](https://platform.claude.com) |
-| `ECHOCARE_MODEL` | no | Defaults to `claude-opus-5-5` |
-
-Other scripts: `npm run build`, `npm run lint`, `npm run typecheck`.
-
-## Project layout
-
-```
-src/
-  app/
-    page.tsx              timeline + recorder
-    summary/page.tsx      printable visit summary
-    api/extract/          one note -> structured extraction
-    api/summary/          many notes -> visit summary
-    api/status/           tells the UI whether a key is configured
-  components/             Recorder, NoteCard, Sidebar, Header
-  lib/
-    claude.ts             Anthropic SDK calls and prompts
-    schema.ts             Zod schemas shared by API and UI
-    offline-extract.ts    keyword fallback when there's no key
-    sample-data.ts        demo week
-    speech.ts             Web Speech API hook
-    store.ts              localStorage-backed care log
-```
-
-## Limitations
-
-- This is not a medical device and doesn't give medical advice. Flags are prompts to pay attention, not a triage system.
-- Browser speech recognition varies a lot between browsers and accents. In Chrome it also sends audio to Google's speech service.
-- Data lives in one browser on one device. Clearing site data clears the log.
-- There's no auth, so don't deploy it publicly with your API key without adding some.
 
 ## Roadmap
 
